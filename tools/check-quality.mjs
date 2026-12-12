@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict'
+import {AutoQuality,initialLevel,qualityChoice} from '../src/quality.ts'
+const quality=new AutoQuality()
+let level=initialLevel(qualityChoice(null)),scale=1
+assert.equal(level,3)
+assert.equal(qualityChoice('auto',4),0)
+assert.equal(qualityChoice('0',3),1)
+assert.equal(qualityChoice(null,5),5)
+assert.equal(qualityChoice(null,7),0)
+const run=(fps,s,auto=true,dynamic=true,goal=60)=>{
+  for(let i=0;i<fps*s;i++){
+    const change=quality.push(1000/fps,goal,level,scale,auto,dynamic)
+    if(change)({level,scale}=change)
+  }
+}
+run(60,5)
+quality.push(1800,60,level,scale,true,true)
+run(60,5)
+assert.deepEqual([level,scale],[3,1])
+run(46,1.3)
+assert.equal(level,3)
+run(46,1.6)
+assert.equal(scale,.92)
+run(46,3)
+assert.equal(level,2)
+run(15,9)
+assert.deepEqual([level,scale],[0,.68])
+for(let seconds=0;seconds<60&&level<3;seconds++)run(60,1)
+assert.deepEqual([level,scale],[3,1])
+run(26,2)
+assert.equal(level,2)
+run(60,22)
+assert.equal(level,2,'a recently failed upgrade should not oscillate')
+run(60,19)
+assert.equal(level,3)
+quality.reset()
+run(30,18,true,true,30)
+assert.deepEqual([level,scale],[3,1])
+quality.interrupt()
+run(8,15,false,false)
+assert.deepEqual([level,scale],[3,1])
+run(8,15,false,true)
+assert.deepEqual([level,scale],[3,.68])
+quality.reset()
+scale=1
+run(25,6,true,false)
+assert.deepEqual([level,scale],[0,1])
+console.log('Auto starts in Ultra, follows 30/60 Hz budgets, recovers gradually, resists isolated stalls and respects locked presets.')

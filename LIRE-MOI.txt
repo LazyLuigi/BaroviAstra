@@ -1,0 +1,85 @@
+﻿BAROVIA • THROUGH THE MISTS
+The Grand Tour | V5 | 22 landmarks | 3 min 26 s
+
+WINDOWS
+1. Extract the entire ZIP to a local folder such as C:\Films\Barovia-Cinema.
+   Allow about 15 GB for the 1080p video and temporary frames.
+2. Double-click RECORD.cmd or open PowerShell in this folder and run
+
+   .\RECORD.cmd
+
+   The original ENREGISTRER.cmd launcher also works.
+3. Keep the terminal and the rendering browser open. The film will be saved to
+
+   media\Barovia-Cinema.mp4
+
+To check picture and sound during three seconds of the storm, run
+
+   .\RECORD.cmd --test
+
+The clip is saved to media\Essai.mp4. It has its own working folder.
+
+FIRST RUN
+The launcher looks for Chrome or Edge and uses the GPU through WebGL 2.
+If Node.js is missing, it offers to fetch portable Node 24. Press Y to accept.
+If FFmpeg is missing, the script downloads it to .runtime using npm.
+Both downloads require internet access. The ZIP contains the scene and audio.
+No global installation, account or local server setup is necessary.
+With Node 22.18+ and FFmpeg (libx264 + AAC) installed, you can add --offline.
+
+HOW IT WORKS
+The browser renders 12,343 individual frames at 1920 × 1080 in Cinematic quality.
+The film plays at 60 fps regardless of how long each frame takes to render.
+All cinematic flights run at 70% of their original speed. The simulation computes
+motion blur, weather and lens effects. The CPU then encodes the frames and the
+48 kHz stereo mix as H.264 and AAC. The 22 places have English chapter titles
+and optional English and French subtitle tracks. The interface, mouse pointer
+and other windows stay out of the picture.
+
+RESUMING
+After an interruption, repeat the same command. Rendering resumes at the first
+missing frame. If encoding fails, all frames remain available. Close your video
+player before replacing an MP4 of the same name. Run one instance at a time.
+After checking the film, delete media\cache-cinema and media\cache-essai if
+you want to free up space. Keep the supplied mix in media\barovia-master5.wav.
+
+OPTIONS
+.\RECORD.cmd --original-mix    Use the original score instead of a local song mix
+.\RECORD.cmd --headless        Render in the background with a GPU check
+.\RECORD.cmd --samples 3       Sample three instants per frame, slower
+.\RECORD.cmd --width 3840      UHD 3840 × 2160, much more demanding
+.\RECORD.cmd --help            Show all options
+
+Each resolution and sample count has its own cache. All variants replace the
+same MP4 once encoding finishes. Rename the previous video before rendering
+again if you want to keep more than one version.
+
+TROUBLESHOOTING
+The terminal displays the GPU name. If the browser only detects the CPU, check
+your drivers and graphics acceleration in Chrome or Edge. On a laptop, select
+High performance for your browser in Windows graphics settings. Add --cpu to
+force very slow software rendering.
+If FFmpeg fails to download, place ffmpeg.exe next to this file.
+To set the paths yourself, adapt these PowerShell examples
+
+   $env:CHROME_PATH = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+   $env:FFMPEG_PATH = 'C:\ffmpeg\bin\ffmpeg.exe'
+   .\RECORD.cmd
+
+MAC AND LINUX
+Install Node.js 22.18+ with npm, Chrome or Chromium and FFmpeg with libx264
+and AAC. Open a terminal in the project folder and run
+
+   npm run cinema:test
+   npm run cinema
+
+FLYING AND EDITING
+Open dist/Barovia.html directly in your browser to fly offline. English is
+the default. Select FR in the main menu for French.
+The TypeScript source is in src/ and assets are in public/.
+To edit the project, run npm ci with internet access, then npm run dev.
+After making changes, run npm run build before recording.
+The npm run cinema command uses the compiled dist/ folder and the local song mix
+in media\barovia-tour-mix.wav when present, otherwise the supplied mix.
+See audio-master5/ for the audio source and remix procedure.
+README.md covers the flight controls and other routes.

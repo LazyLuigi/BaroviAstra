@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+LIRE-MOI.txt text eol=crlf
+*.jpg binary
+*.webp binary
+src/elevations.ts -diff linguist-generated=true
+src/wood-mask.ts -diff linguist-generated=true

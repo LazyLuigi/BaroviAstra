@@ -1,0 +1,1 @@
+{"compilerOptions":{"module":"ESNext","target":"ES2022","moduleResolution":"bundler","lib":["esnext","dom","dom.iterable"],"noEmit":true,"skipLibCheck":true,"types":["vite/client"],"allowImportingTsExtensions":true},"include":["src"]}

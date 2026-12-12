@@ -1,0 +1,53 @@
+# Dependencies and installed or portable binaries
+/node_modules/
+/vendor/
+/.runtime/
+/.venv/
+__pycache__/
+*.py[cod]
+
+# Builds, diagnostic output and local packaging
+/dist/
+/logs/
+/.world-check/
+/.probe.mjs
+/.runtime.mjs
+*.log
+*.zip
+*.part
+*.part.*
+*.rgbd
+frames/
+/captures/
+/proof/
+/calcul/
+/controle-ciel/
+/zarovich/
+
+# Only curated stills belong in the repository. The illustration,
+# soundtrack, local masters, frame caches and films stay on the workstation.
+/public/map.webp
+/media/*
+!/media/stills/
+/media/stills/*
+!/media/stills/*.jpg
+*.mp3
+*.mp4
+*.m4a
+*.wav
+*.webm
+*.mov
+
+# Editor and machine-local configuration
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Keep the npm lockfile even with a global package-lock exclusion.
+!/package-lock.json

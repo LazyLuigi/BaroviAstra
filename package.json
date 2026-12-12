@@ -1,0 +1,27 @@
+{
+  "name": "barovia-fpv",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./ && node tools/standalone.mjs",
+    "check": "tsc --noEmit",
+    "preview": "vite preview",
+    "film": "node tools/render.mjs",
+    "test": "node tools/check-paths.mjs && node tools/check-woods.mjs && node tools/check-mountains.mjs && node tools/check-ramparts.mjs && node tools/check-acro.mjs && node tools/check-quality.mjs && node tools/check-journey.mjs",
+    "cinema": "node tools/cinema.mjs",
+    "cinema:test": "node tools/cinema.mjs --test"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.2.6",
+    "@fontsource/cormorant-garamond": "^5.2.6",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "playwright": "^1.55.0",
+    "typescript": "^5.8.3",
+    "vite": "^7.1.0"
+  }
+}
